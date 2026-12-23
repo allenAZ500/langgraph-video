@@ -1,0 +1,9 @@
+[project]
+name = "langgraph-video"
+version = "0.1.0"
+description = "Manim and edge-tts video scripts for LangGraph"
+requires-python = ">=3.12"
+dependencies = [
+    "edge-tts",
+    "manim",
+]

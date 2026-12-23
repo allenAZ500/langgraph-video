@@ -1,0 +1,27 @@
+Description
+
+In the previous video, we looked at how LangChain LCEL works like a clean, linear pipe—passing output from one step straight into the next. That breaks down the moment an LLM returns malformed JSON and triggers a Pydantic ValidationError, because a straight pipe can't loop backward.
+
+In this video, we break down how LangGraph solves that problem using shared state, nodes, conditional edges, and cyclic retry loops.
+
+What you'll learn:
+
+How LangGraph started — why LangChain's early AgentExecutor loop proved too rigid and why cyclic graphs replaced it in January 2024
+What a cyclic graph is — workflows where arrows can loop back to earlier steps instead of only moving forward
+Core building blocks — shared State (a TypedDict), Nodes, normal edges, and conditional routing edges
+A real retry trace — watching a failed Pydantic validation loop back into generate, self-correct, and exit cleanly at END
+The minimal Python pattern — wiring it together with StateGraph and compile()
+
+Chapters (adjust slightly to match your final audio durations)
+
+0:00 — How LangGraph Started (AgentExecutor & Cyclic Graphs)
+0:25 — When Linear Pipes Break
+0:40 — Shared State (TypedDict)
+0:55 — Nodes (generate & validate)
+1:10 — Normal Edges (START -> generate -> validate)
+1:22 — Conditional Edges (Routing to END or Retry)
+1:38 — Trace: Attempt 1 Fails (ValidationError)
+1:55 — Trace: Looping Back with Error Feedback
+2:10 — Trace: Attempt 2 Passes
+2:22 — The Python StateGraph Code
+2:35 — LangChain (LCEL) vs. LangGraph
